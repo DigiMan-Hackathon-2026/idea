@@ -5,20 +5,20 @@
 DigiMan Hackathon 2026 주제를 고르기 위해 팀원들이 만든 아이디어 데모를 모아 두는 저장소입니다.
 여기 있는 코드는 모두 **주제 선정용 데모**입니다. 화면과 흐름을 보여 주는 것이 목적이라 실제 기능은 일부만 동작하거나 가짜 데이터로 채워져 있습니다.
 
-## 팀 주제: 찍으면 안심 (도레도레)
+## 팀 주제: 쿠리토모
 
-아이디어 회의 뒤 팀 주제는 **찍으면 안심**으로 정해졌습니다. 일본인 여행자가 LINE 공식 계정 「도레도레」에 클리닉 광고나 약 포장 사진을 보내면, 심평원·식약처 공식 자료와 현장에서 보여 줄 한국어 질문을 받습니다. 코드는 팀 저장소 [DigiMan-Hackathon-2026/line-agent](https://github.com/DigiMan-Hackathon-2026/line-agent)에 있고, 이 저장소의 `line-agent/` 폴더는 그 전 단계인 LINE 여행 비서 기록입니다.
+아이디어 회의 뒤 팀 주제는 **쿠리토모**로 정해졌습니다. 일본인 여행자가 LINE 공식 계정 「쿠리토모」에 클리닉 광고나 약 포장 사진을 보내면, 심평원·식약처 공식 자료와 현장에서 보여 줄 한국어 질문을 받습니다. 코드는 팀 저장소 [DigiMan-Hackathon-2026/line-agent](https://github.com/DigiMan-Hackathon-2026/line-agent)에 있고, 이 저장소의 `line-agent/` 폴더는 그 전 단계인 LINE 여행 비서 기록입니다.
 
 AWS 서울 리전에서 웹훅(web), 사진 처리(worker), 통화·관리자 화면(call) 세 ECS 서비스로 나뉘어 돌아갑니다. web이 LINE 이벤트를 SQS FIFO 큐에 넣고, 두 가용 영역의 worker가 꺼내 처리하며, RDS는 Multi-AZ입니다. 자세한 설명은 [분산 운영 구조](https://github.com/DigiMan-Hackathon-2026/line-agent/blob/main/docs/DISTRIBUTED_RUNTIME.md) 문서에 있습니다.
 
-![도레도레 AWS 구성도: CloudFront, 내부 ALB, 2a·2c에 나뉜 web·worker·call 서비스, SQS 큐, Multi-AZ RDS](https://raw.githubusercontent.com/DigiMan-Hackathon-2026/line-agent/main/docs/images/doredore-aws-architecture.png)
+![쿠리토모 AWS 구성도: CloudFront, 내부 ALB, 2a·2c에 나뉜 web·worker·call 서비스, SQS 큐, Multi-AZ RDS](https://raw.githubusercontent.com/DigiMan-Hackathon-2026/line-agent/main/docs/images/doredore-aws-architecture.png)
 
 ![사진 처리 흐름: LINE → CloudFront → ALB → web → SQS FIFO → worker → clinic·drug·매칭 모델 → 답장](https://raw.githubusercontent.com/DigiMan-Hackathon-2026/line-agent/main/docs/images/doredore-ops-1-photo-flow.png)
 
 ## 폴더 구조
 
 ```
-line-agent/         이상무 · 찍으면 안심 전 단계인 LINE 여행 비서 기록 (식당 후보·AI 전화 예약, 최신 코드는 팀 저장소)
+line-agent/         이상무 · 쿠리토모 전 단계인 LINE 여행 비서 기록 (식당 후보·AI 전화 예약, 최신 코드는 팀 저장소)
 idea/
 ├── doil/       최도일
 │   ├── subway/          1. 지하철 안내 서비스

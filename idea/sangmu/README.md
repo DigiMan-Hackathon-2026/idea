@@ -7,14 +7,14 @@
 
 아이디어 목록의 **1. 지하철 안내 서비스**에 해당합니다. 팀에서는 안내·퀘스트·스탬프로 나눠 맡았고, 이상무는 **퀘스트**를 맡았습니다. 이 폴더의 코드에는 세 기능이 모두 들어 있습니다.
 
-> 팀 주제는 이후 **찍으면 안심**(클리닉 광고·약 사진 확인, LINE 공식 계정 「도레도레」)으로 정해졌습니다. 그 코드는 팀 저장소 [DigiMan-Hackathon-2026/line-agent](https://github.com/DigiMan-Hackathon-2026/line-agent)에 있고, 이 폴더와 최상위 `line-agent/`는 그 전 단계의 기록입니다. 이상무가 맡은 부분은 아래 [찍으면 안심에서 맡은 부분](#찍으면-안심에서-맡은-부분)에 있습니다.
+> 팀 주제는 이후 **쿠리토모**(클리닉 광고·약 사진을 확인하는 LINE 공식 계정)로 정해졌습니다. 그 코드는 팀 저장소 [DigiMan-Hackathon-2026/line-agent](https://github.com/DigiMan-Hackathon-2026/line-agent)에 있고, 이 폴더와 최상위 `line-agent/`는 그 전 단계의 기록입니다. 이상무가 맡은 부분은 아래 [쿠리토모에서 맡은 부분](#쿠리토모에서-맡은-부분)에 있습니다.
 
 ## 폴더
 
 | 경로 | 내용 |
 |---|---|
 | [`kokoseoul/`](kokoseoul) | 앱 전체 코드입니다. 이상무의 개인 저장소(비공개) `main`을 git 기록째 옮겼습니다(커밋 360개, 2026-11-21~24). |
-| [`line-agent/`](../../line-agent) | 찍으면 안심 전 단계인 LINE 여행 비서입니다. 여기서울 `a855c50`에서 시작해 LINE 공식 계정과 AI 전화 예약을 더했습니다. 개인 저장소의 git 기록째 옮겼고, 저장소 최상위 `line-agent/`에 있습니다(커밋 65개, 2026-11-25~27). 이후 작업은 [팀 저장소](https://github.com/DigiMan-Hackathon-2026/line-agent)에서 이어집니다. |
+| [`line-agent/`](../../line-agent) | 쿠리토모 전 단계인 LINE 여행 비서입니다. 여기서울 `a855c50`에서 시작해 LINE 공식 계정과 AI 전화 예약을 더했습니다. 개인 저장소의 git 기록째 옮겼고, 저장소 최상위 `line-agent/`에 있습니다(커밋 65개, 2026-11-25~27). 이후 작업은 [팀 저장소](https://github.com/DigiMan-Hackathon-2026/line-agent)에서 이어집니다. |
 | [`kokoseoul/docs/PRD_v0.1.md`](kokoseoul/docs/PRD_v0.1.md) | 제품 요구사항: 대상, 사용자 흐름, 시연 검수 기준 |
 | [`kokoseoul/docs/TRD_v0.1.md`](kokoseoul/docs/TRD_v0.1.md) | 기술 요구사항: 구성, 표지판 판독, 데이터·배포 |
 | [`kokoseoul/docs/HANDOFF.md`](kokoseoul/docs/HANDOFF.md) | 현재 구현 상태와 인수인계 |
@@ -81,26 +81,26 @@ pnpm dev                     # http://localhost:3000
 
 ## LINE 여행 비서 (`line-agent/`)
 
-팀 주제가 정해지기 전(2026-11-25~27)에 만든 식당 예약 비서입니다. LINE 공식 계정, KAT AI 전화, 음성 중계 구조는 찍으면 안심으로 이어졌습니다.
+팀 주제가 정해지기 전(2026-11-25~27)에 만든 식당 예약 비서입니다. LINE 공식 계정, KAT AI 전화, 음성 중계 구조는 쿠리토모로 이어졌습니다.
 
 일본인 여행자가 LINE 공식 계정에 일본어로 "신촌에서 2명, 삼겹살. 20시까지 홍대"처럼 보내면, 비서가 후보 식당과 착석 마감 시각을 계산해 보여 줍니다. 사용자가 승인하면 AI가 한국어로 가게에 전화해 예약을 묻고, 결과를 LINE으로 돌려줍니다. 첫 가게가 맞지 않는 시간을 제안하면 조건을 유지한 채 다음 가게에 전화합니다.
 
 - 설계: [`line-agent/docs/LINE_AGENT_SPEC.md`](../../line-agent/docs/LINE_AGENT_SPEC.md), 진행 상황: [`line-agent/docs/LINE_AGENT_BUILD_PLAN.md`](../../line-agent/docs/LINE_AGENT_BUILD_PLAN.md), 실행: [`line-agent/docs/LINE_AGENT_RUNBOOK.md`](../../line-agent/docs/LINE_AGENT_RUNBOOK.md)
 - 시험 전화는 동의한 팀원 번호로만 겁니다. 번호와 키는 저장소에 없습니다.
 
-## 찍으면 안심에서 맡은 부분
+## 쿠리토모에서 맡은 부분
 
 팀 저장소 [line-agent](https://github.com/DigiMan-Hackathon-2026/line-agent)에서 이상무가 맡은 부분입니다. 클리닉 확인(Kurinikku), 약 정보(Kusuri), 매칭 모델은 다른 팀원 담당입니다.
 
-- **LINE 앱 「도레도레」**: 사진 종류 선택, 클리닉 광고·약 포장 사진 처리, Flex 카드, 리치 메뉴
+- **LINE 앱 「쿠리토모」**: 사진 종류 선택, 클리닉 광고·약 포장 사진 처리, Flex 카드, 리치 메뉴
 - **클리닉 통역 전화**: 번호부에서 동의한 병원에만 KAT AI 전화를 걸어 일본어 통역 가능 시간을 묻고 결과를 LINE으로 보냅니다.
 - **관리자 대시보드**: AI 전화 번호부, 통화 기록, AI 전화 전체 끄기 스위치, 서비스 상태, LINE 발송량 ([설명](https://github.com/DigiMan-Hackathon-2026/line-agent/blob/main/docs/ADMIN_DASHBOARD.md))
 - **AWS 운영 구조**: 웹훅·사진 처리·통화를 web·worker·call 세 ECS 서비스로 나누고, SQS FIFO 큐, 자동 확장, Multi-AZ RDS로 운영합니다 ([설명](https://github.com/DigiMan-Hackathon-2026/line-agent/blob/main/docs/DISTRIBUTED_RUNTIME.md)).
 
-![도레도레 AWS 구성도](https://raw.githubusercontent.com/DigiMan-Hackathon-2026/line-agent/main/docs/images/doredore-aws-architecture.png)
+![쿠리토모 AWS 구성도](https://raw.githubusercontent.com/DigiMan-Hackathon-2026/line-agent/main/docs/images/doredore-aws-architecture.png)
 
 ## 이 폴더 갱신
 
 `kokoseoul/`과 최상위 `line-agent/`는 각 원본 저장소에서 `pnpm idea:sync --push`로 갱신합니다. 원본의 새 커밋이 날짜 그대로 이 저장소 기록에 이어 붙습니다. 직접 고치면 다음 갱신과 섞이니, 수정할 것이 있으면 이상무에게 알려 주세요. 이 README는 두 폴더 밖에 있어서 갱신해도 그대로 남습니다.
 
-현재 기준 커밋: `kokoseoul/` `a855c50` (2026-11-24), `line-agent/` `5fa3033` (2026-11-27). 찍으면 안심 작업은 팀 저장소에서만 이어지고 이 저장소로는 옮기지 않습니다.
+현재 기준 커밋: `kokoseoul/` `a855c50` (2026-11-24), `line-agent/` `5fa3033` (2026-11-27). 쿠리토모 작업은 팀 저장소에서만 이어지고 이 저장소로는 옮기지 않습니다.

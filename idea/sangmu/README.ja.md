@@ -7,14 +7,14 @@
 
 アイデア一覧の **1. 地下鉄案内サービス** にあたります。チームでは案内・クエスト・スタンプに分けて担当し、イ・サンムは **クエスト** の担当です。このフォルダのコードには3つの機能がすべて入っています。
 
-> チームのテーマはその後 **찍으면 안심（撮って安心）**（クリニック広告・薬の写真の確認、LINE 公式アカウント「ドレドレ」）に決まりました。そのコードはチームのリポジトリ [DigiMan-Hackathon-2026/line-agent](https://github.com/DigiMan-Hackathon-2026/line-agent) にあり、このフォルダと最上位の `line-agent/` はその前の段階の記録です。イ・サンムの担当部分は下の[撮って安心での担当](#撮って安心での担当)にあります。
+> チームのテーマはその後 **クリトモ**（クリニック広告・薬の写真を確認する LINE 公式アカウント）に決まりました。そのコードはチームのリポジトリ [DigiMan-Hackathon-2026/line-agent](https://github.com/DigiMan-Hackathon-2026/line-agent) にあり、このフォルダと最上位の `line-agent/` はその前の段階の記録です。イ・サンムの担当部分は下の[クリトモでの担当](#クリトモでの担当)にあります。
 
 ## フォルダ
 
 | パス | 内容 |
 |---|---|
 | [`kokoseoul/`](kokoseoul) | アプリ全体のコードです。イ・サンムの個人リポジトリ（非公開）の `main` を、git の履歴ごと移しました（コミット360件、2026-11-21〜24）。 |
-| [`line-agent/`](../../line-agent) | 撮って安心の前の段階の LINE旅行秘書です。ココソウル `a855c50` から始め、LINE公式アカウントとAI電話予約を加えました。個人リポジトリの git の履歴ごと移し、リポジトリ最上位の `line-agent/` に置いています（コミット65件、2026-11-25〜27）。その後の作業は[チームのリポジトリ](https://github.com/DigiMan-Hackathon-2026/line-agent)で続いています。 |
+| [`line-agent/`](../../line-agent) | クリトモの前の段階の LINE旅行秘書です。ココソウル `a855c50` から始め、LINE公式アカウントとAI電話予約を加えました。個人リポジトリの git の履歴ごと移し、リポジトリ最上位の `line-agent/` に置いています（コミット65件、2026-11-25〜27）。その後の作業は[チームのリポジトリ](https://github.com/DigiMan-Hackathon-2026/line-agent)で続いています。 |
 | [`kokoseoul/docs/PRD_v0.1.md`](kokoseoul/docs/PRD_v0.1.md) | プロダクト要件：対象、利用の流れ、デモの検収基準（韓国語） |
 | [`kokoseoul/docs/TRD_v0.1.md`](kokoseoul/docs/TRD_v0.1.md) | 技術要件：構成、案内板の読み取り、データ・デプロイ（韓国語） |
 | [`kokoseoul/docs/HANDOFF.md`](kokoseoul/docs/HANDOFF.md) | 現在の実装状況と引き継ぎ（韓国語） |
@@ -81,26 +81,26 @@ pnpm dev                     # http://localhost:3000
 
 ## LINE旅行秘書（`line-agent/`）
 
-チームのテーマが決まる前（2026-11-25〜27）に作ったお店の予約秘書です。LINE 公式アカウント、KAT の AI 電話、音声中継の仕組みは撮って安心に引き継がれました。
+チームのテーマが決まる前（2026-11-25〜27）に作ったお店の予約秘書です。LINE 公式アカウント、KAT の AI 電話、音声中継の仕組みはクリトモに引き継がれました。
 
 日本人旅行者がLINE公式アカウントに「新村で2人、サムギョプサル。20時までに弘大」のように日本語で送ると、秘書が候補のお店と、席に着くべき時刻を計算して見せます。利用者が承認すると、AIが韓国語でお店に電話して予約を問い合わせ、結果をLINEで返します。最初のお店が合わない時間を提案したら、条件を保ったまま次のお店に電話します。
 
 - 設計: [`line-agent/docs/LINE_AGENT_SPEC.md`](../../line-agent/docs/LINE_AGENT_SPEC.md)、進捗: [`line-agent/docs/LINE_AGENT_BUILD_PLAN.md`](../../line-agent/docs/LINE_AGENT_BUILD_PLAN.md)、実行: [`line-agent/docs/LINE_AGENT_RUNBOOK.md`](../../line-agent/docs/LINE_AGENT_RUNBOOK.md)（いずれも韓国語）
 - テスト電話は同意したチームメンバーの番号にだけかけます。番号とキーはリポジトリにありません。
 
-## 撮って安心での担当
+## クリトモでの担当
 
 チームのリポジトリ [line-agent](https://github.com/DigiMan-Hackathon-2026/line-agent) でイ・サンムが担当した部分です。クリニックの確認（Kurinikku）、薬の情報（Kusuri）、マッチングモデルはほかのメンバーの担当です。
 
-- **LINE アプリ「ドレドレ」**：写真の種類の選択、クリニック広告・薬の箱の写真の処理、Flex カード、リッチメニュー
+- **LINE アプリ「クリトモ」**：写真の種類の選択、クリニック広告・薬の箱の写真の処理、Flex カード、リッチメニュー
 - **クリニックへの通訳電話**：番号簿で同意した病院にだけ KAT の AI 電話をかけ、日本語通訳を使える時間を聞いて、結果を LINE で返します。
 - **管理画面**：AI 電話の番号簿、通話記録、AI 電話の一括停止スイッチ、サービス状態、LINE の送信数（[説明](https://github.com/DigiMan-Hackathon-2026/line-agent/blob/main/docs/ADMIN_DASHBOARD.md)、韓国語）
 - **AWS の運用構成**：Webhook・写真の処理・電話を web・worker・call の 3 つの ECS サービスに分け、SQS FIFO キュー、オートスケーリング、Multi-AZ の RDS で動かしています（[説明](https://github.com/DigiMan-Hackathon-2026/line-agent/blob/main/docs/DISTRIBUTED_RUNTIME.md)、韓国語）。
 
-![ドレドレの AWS 構成図（図の文字は韓国語）](https://raw.githubusercontent.com/DigiMan-Hackathon-2026/line-agent/main/docs/images/doredore-aws-architecture.png)
+![クリトモの AWS 構成図（図の文字は韓国語）](https://raw.githubusercontent.com/DigiMan-Hackathon-2026/line-agent/main/docs/images/doredore-aws-architecture.png)
 
 ## このフォルダの更新
 
 `kokoseoul/` と最上位の `line-agent/` は、それぞれ元のリポジトリから `pnpm idea:sync --push` で更新します。元の新しいコミットが日付そのままでこのリポジトリの履歴に続きます。直接直すと次の更新と混ざるので、直したいところがあればイ・サンムに知らせてください。この README は2つのフォルダの外にあるので、更新してもそのまま残ります。
 
-現在の基準コミット: `kokoseoul/` `a855c50`（2026-11-24）、`line-agent/` `5fa3033`（2026-11-27）。撮って安心の作業はチームのリポジトリだけで続け、このリポジトリには移しません。
+現在の基準コミット: `kokoseoul/` `a855c50`（2026-11-24）、`line-agent/` `5fa3033`（2026-11-27）。クリトモの作業はチームのリポジトリだけで続け、このリポジトリには移しません。
