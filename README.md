@@ -11,9 +11,9 @@ DigiMan Hackathon 2026 주제를 고르기 위해 팀원들이 만든 아이디�
 
 AWS 서울 리전에서 웹훅(web), 사진 처리(worker), 통화·관리자 화면(call) 세 ECS 서비스로 나뉘어 돌아갑니다. web이 LINE 이벤트를 SQS FIFO 큐에 넣고, 두 가용 영역의 worker가 꺼내 처리하며, RDS는 Multi-AZ입니다. 자세한 설명은 [분산 운영 구조](https://github.com/DigiMan-Hackathon-2026/line-agent/blob/main/docs/DISTRIBUTED_RUNTIME.md) 문서에 있습니다.
 
-![쿠리토모 AWS 구성도: CloudFront, 내부 ALB, 2a·2c에 나뉜 web·worker·call 서비스, SQS 큐, Multi-AZ RDS](https://raw.githubusercontent.com/DigiMan-Hackathon-2026/line-agent/main/docs/images/doredore-aws-architecture.png)
+![쿠리토모 AWS 구성도: CloudFront, 내부 ALB, 2a·2c에 나뉜 web·worker·call 서비스, SQS 큐, Multi-AZ RDS](https://raw.githubusercontent.com/DigiMan-Hackathon-2026/line-agent/main/docs/images/kuritomo-aws-architecture.png)
 
-![사진 처리 흐름: LINE → CloudFront → ALB → web → SQS FIFO → worker → clinic·drug·매칭 모델 → 답장](https://raw.githubusercontent.com/DigiMan-Hackathon-2026/line-agent/main/docs/images/doredore-ops-1-photo-flow.png)
+![사진 처리 흐름: LINE → CloudFront → ALB → web → SQS FIFO → worker → clinic·drug·매칭 모델 → 답장](https://raw.githubusercontent.com/DigiMan-Hackathon-2026/line-agent/main/docs/images/kuritomo-ops-1-photo-flow.png)
 
 ## 폴더 구조
 

@@ -11,9 +11,9 @@ DigiMan Hackathon 2026 のテーマを決めるために、メンバーが作っ
 
 AWS ソウルリージョンで、Webhook（web）、写真の処理（worker）、電話と管理画面（call）の 3 つの ECS サービスに分かれて動いています。web が LINE のイベントを SQS FIFO キューに入れ、2 つのアベイラビリティゾーンの worker が取り出して処理します。RDS は Multi-AZ です。詳しくは [분산 운영 구조](https://github.com/DigiMan-Hackathon-2026/line-agent/blob/main/docs/DISTRIBUTED_RUNTIME.md)（韓国語）をご覧ください。図の中の文字は韓国語です。
 
-![クリトモの AWS 構成図：CloudFront、内部 ALB、2a・2c に分かれた web・worker・call サービス、SQS キュー、Multi-AZ の RDS](https://raw.githubusercontent.com/DigiMan-Hackathon-2026/line-agent/main/docs/images/doredore-aws-architecture.png)
+![クリトモの AWS 構成図：CloudFront、内部 ALB、2a・2c に分かれた web・worker・call サービス、SQS キュー、Multi-AZ の RDS](https://raw.githubusercontent.com/DigiMan-Hackathon-2026/line-agent/main/docs/images/kuritomo-aws-architecture.png)
 
-![写真処理の流れ：LINE → CloudFront → ALB → web → SQS FIFO → worker → clinic・drug・マッチングモデル → 返信](https://raw.githubusercontent.com/DigiMan-Hackathon-2026/line-agent/main/docs/images/doredore-ops-1-photo-flow.png)
+![写真処理の流れ：LINE → CloudFront → ALB → web → SQS FIFO → worker → clinic・drug・マッチングモデル → 返信](https://raw.githubusercontent.com/DigiMan-Hackathon-2026/line-agent/main/docs/images/kuritomo-ops-1-photo-flow.png)
 
 ## フォルダ構成
 

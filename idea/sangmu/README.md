@@ -97,7 +97,7 @@ pnpm dev                     # http://localhost:3000
 - **관리자 대시보드**: AI 전화 번호부, 통화 기록, AI 전화 전체 끄기 스위치, 서비스 상태, LINE 발송량 ([설명](https://github.com/DigiMan-Hackathon-2026/line-agent/blob/main/docs/ADMIN_DASHBOARD.md))
 - **AWS 운영 구조**: 웹훅·사진 처리·통화를 web·worker·call 세 ECS 서비스로 나누고, SQS FIFO 큐, 자동 확장, Multi-AZ RDS로 운영합니다 ([설명](https://github.com/DigiMan-Hackathon-2026/line-agent/blob/main/docs/DISTRIBUTED_RUNTIME.md)).
 
-![쿠리토모 AWS 구성도](https://raw.githubusercontent.com/DigiMan-Hackathon-2026/line-agent/main/docs/images/doredore-aws-architecture.png)
+![쿠리토모 AWS 구성도](https://raw.githubusercontent.com/DigiMan-Hackathon-2026/line-agent/main/docs/images/kuritomo-aws-architecture.png)
 
 ## 이 폴더 갱신
 
